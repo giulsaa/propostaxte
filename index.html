@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Per Te</title>
+    <style>
+        /* Sfondo lilla e font pulito */
+        body {
+            background-color: #E6E6FA; /* Lavender / Lilla */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #8A2BE2; /* BlueViolet per contrasto */
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        #btnSi {
+            background-color: #C3B1E1; /* Lilla scuro */
+            color: white;
+        }
+
+        #btnSi:hover {
+            background-color: #9370DB;
+            transform: scale(1.1);
+        }
+
+        #btnNo {
+            background-color: #f0f0f0;
+            color: #666;
+        }
+
+        #btnNo:hover {
+            background-color: #e0e0e0;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            display: none; /* Nascosto all'inizio */
+        }
+
+        .tulip {
+            color: #BA55D3;
+            font-size: 40px;
+            display: block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="content-box">
+            <h1 id="question">Vuoi essere per sempre la mia fidanzata?</h1>
+            <div class="buttons" id="btn-group">
+                <button id="btnSi" onclick="rispostaSi()">Sì</button>
+                <button id="btnNo" onclick="rispostaNo()">No</button>
+            </div>
+            <div id="result" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        function rispostaSi() {
+            const resultDiv = document.getElementById('result');
+            const questionH1 = document.getElementById('question');
+            const btnGroup = document.getElementById('btn-group');
+
+            // Nascondi domanda e bottoni
+            questionH1.style.display = 'none';
+            btnGroup.style.display = 'none';
+
+            // Mostra il successo
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = 'Yeee <span class="tulip">🌷</span>';
+            resultDiv.style.color = "#8A2BE2";
+        }
+
+        function rispostaNo() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.style.color = "#666";
+            resultDiv.innerHTML = '🥺 eddai riprova';
+        }
+    </script>
+
+</body>
+</html>
